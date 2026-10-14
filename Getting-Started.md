@@ -1,47 +1,57 @@
 # Getting Started
 
-> **Goal:** install, run first enhancement, find your files.
+## Install
 
-## 1. Install
+1. Check [System Requirements](System-Requirements).
+2. Download the complete release ZIP from [GitHub Releases](https://github.com/Merserk/dlss5-visual-enhancer/releases).
+3. Extract it to a writable folder.
+4. Run **`Visual Enhancer.exe`**.
 
-1. Download the latest release ZIP from GitHub Releases.
-2. Unzip it anywhere (e.g. `Desktop\DLSS5`).
-3. Double-click `start.bat`.
+Keep the **`app/`** folder beside the executables. Launch from the extracted folder, not from inside the ZIP. The application opens a desktop window.
 
-No install, no admin needed. Keep the `bin/` folder with the app.
+## Your first image
 
-<details>
-<summary><b>Advanced: portable / update tips</b></summary>
+1. Open **Neural Rendering** and select **Image**.
+2. Add an image using the file controls or drag it into the queue.
+3. Enable **DLSS Neural Rendering** and expand its card.
+4. Keep one pass and start with the default controls.
+5. Click **Preview**. Compare the original and processed image.
+6. In **Export Settings**, choose **PNG**.
+7. Click **Render Image(s)**, select a destination, and confirm.
 
-* To update: unzip new version to a new folder, then copy your old `config/config.ini` over if you want to keep settings.
-* To reset everything: delete `config/config.ini` and restart — defaults return.
-* Don't rename files inside `bin/runtime/` — the app expects them in place.
-</details>
+To enlarge the image instead, start with **RTX Super Resolution** at **2x**, or choose a [DLSS Super Resolution mode](Processing-Effects#dlss-super-resolution).
 
-## 2. First run
+## Your first video
 
-1. Wait for the browser window to open automatically.
-2. Pick a tab: `Image`, `Video`, or `Frame Interpolation`.
-3. Drop in **one** small file first to learn.
-4. Press `Render` / `Interpolate`. Leave defaults on.
-5. When Status says `Complete`, check the right side — single files show a preview player, batches list files + results table.
+1. Select **Video**, then add a short SDR clip. Adding only a video automatically switches to Video mode.
+2. Enable **Video Super Resolution**.
+3. Choose **Standard Upscaling Modes**, a quality level, and a scale factor.
+4. Move the playhead to a representative scene and click **Preview**.
+5. Choose **H.264 + MP4** for an SDR result.
+6. Click **Render Video(s)** and confirm the export destination.
 
-Takes longer the first time — that's normal.
+Begin with one effect. After comparing its result, add others if they help.
 
-## 3. Where are my files?
+## Queue and controls
 
-| Folder | What's inside |
-|---|---|
-| `outputs/` | Finished images / videos. This is what you keep. |
-| `logs/` | Per-file report + batch list. Check here on failure. |
-| `jobs/` | Temporary data while rendering. Ignore it. |
-| `config/` | Your saved choices. Back this up if you care. |
+Add multiple files or folders and select a queue item to inspect it. Images and videos have separate queues and effect arrangements.
 
-The app never overwrites an existing output — it creates a new name instead.
+**Stop** cancels active work; completed exports remain available. Pause/resume controls are available during exports. Per-file progress identifies the current item and any failed items.
 
-## 4. Next steps
+You can paste clipboard images or copied local files with **Ctrl+V** while the processing workspace is active.
 
-* Photos: [Image Enhancement](Image-Enhancement)
-* Videos: [Video Enhancement](Video-Enhancement)
-* Smoother motion: [Frame Interpolation](Frame-Interpolation)
-* One-time setup: [Settings Explained](Settings-Explained)
+## Find your results
+
+| Location | Contents |
+| --- | --- |
+| `data/outputs/` | Default finished exports |
+| `data/config/` | Saved processing settings |
+| `data/logs/` | Diagnostic logs |
+| `data/jobs/` | Job records |
+| `data/temp/` | Temporary processing and preview files |
+
+Choose **Same as Input** or **Select Folder** in the Export dialog to save elsewhere.
+
+## Updating
+
+Close the application and extract the new package to a separate folder. Export important settings as a JSON preset first, then import it in the new copy. Keep finished media and external LUT/reference files.

@@ -1,32 +1,59 @@
 # Image Enhancement
 
-> **Use this to:** clean up and enlarge photos, screenshots, scans, AI art. Works with one image or a batch.
+Use **Neural Rendering → Image** for image previews and exports.
 
-## Steps
+## Basic workflow
 
-1. Open `Image` tab.
-2. Drop images in `Input image(s)`. Drag to reorder if batch.
-3. Leave Neural Rendering settings on default for first try.
-4. Choose:
-   * **Upscaling factor** — `DLAA` = same size, cleaner. `Quality / Balanced / Performance / Ultra` = bigger.
-   * **Output format** — `PNG` for best quality, `JPEG` for small files.
-   * **Rename** — `Auto` is fine (adds timestamp, never overwrites).
-5. Press `Render image(s)`.
-6. Right side: preview → `Rendered image files` → download single or `Download as ZIP`.
-7. Check `Batch results` table: `Complete` vs `Failed` + reason.
+1. Add an image or folder and select the image to inspect.
+2. Enable the processing cards you need.
+3. Expand each card to change its controls.
+4. Reorder cards by dragging them or using their order controls.
+5. Click **Preview**, compare the result, and adjust.
+6. Set output format and bit depth in **Export Settings**.
+7. Click **Render Image(s)** and choose where to save.
 
-Only first frame is used for animated / multi-page files.
+The same enabled pipeline is used for the image batch.
 
-<details>
-<summary><b>Advanced</b></summary>
+## Choose effects for your goal
 
-* `Lossy quality` (1-100, typical 95) affects only JPEG / WebP / AVIF. PNG / TIFF ignore it.
-* JPEG can't keep transparency — it fills with white. Use PNG / WebP / TIFF if you need alpha.
-* RAW, HEIC/HEIF, SVG supported as input. Output is always standard PNG / JPEG / WebP / AVIF / TIFF.
-* EXIF orientation fixed, sRGB kept, metadata preserved where possible. Diagnostic JSON in `logs/` explains warnings.
-* Strength sliders: `NR Intensity / Local Tone / Local Structure` (0-2), `Skin Structure` (-1 = native). Lower = safer, higher = stronger but can look artificial.
-* `Automatic Mask` and `NR Preset` are experimental hints — content-dependent, can flicker. Keep Off / Default unless testing.
-* `DLSS Model Preset J/K/L/M` forces a model for all modes. `Default` lets NVIDIA choose — recommended.
-</details>
+| Goal | Start with |
+| --- | --- |
+| Change a photo's appearance | DLSS Neural Rendering |
+| Enlarge with AI | RTX Super Resolution or DLSS Super Resolution |
+| Conventional resizing | Scaling |
+| Exposure, white balance, contrast, saturation | Coloring |
+| Apply a saved grade | Coloring → LUT File |
+| Finishing detail | Sharpening |
+| Film texture | Grain |
 
-Related: [Settings Explained](Settings-Explained) • [FAQ & Troubleshooting](FAQ-Troubleshooting)
+See [Processing Effects](Processing-Effects) for controls.
+
+## Stage order
+
+Cards run **top to bottom**. Every sizing card uses the previous card's dimensions. Two 2x upscalers produce 4x dimensions, so usually start with one sizing effect.
+
+Examples to try:
+
+- **DLSS Neural Rendering → Coloring → Sharpening**
+- **RTX Super Resolution → Coloring → Sharpening**
+- **Scaling → Coloring → Grain**
+
+These are examples, not mandatory presets. Additional effects can change appearance rather than automatically improve every image.
+
+## Compare the preview
+
+- **Split:** original and processed image with a divider.
+- **2-Up:** original and processed image side by side.
+- **Output:** processed image alone.
+
+Fit-to-view shows the whole image; 100% zoom helps judge detail. **Focus Preview** hides side panels; toggle it with **Ctrl+Shift+F**.
+
+## Formats and metadata
+
+Inputs include common raster formats, SVG, HEIF/HEIC, and many camera RAW formats. Animated or multipage images use the first frame/page.
+
+Outputs: **PNG, JPEG, WebP, AVIF, and TIFF**. PNG/TIFF offer 8-bit or 16-bit output. JPEG, WebP, and AVIF expose quality controls.
+
+The image path applies supported color profiles and EXIF orientation. Metadata is retained where supported by the output format. Transparency is preserved in supporting formats; JPEG composites it over white.
+
+[Export Settings](Export-Settings) explains formats and naming.

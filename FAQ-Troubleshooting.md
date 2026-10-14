@@ -1,50 +1,88 @@
 # FAQ & Troubleshooting
 
-> **First:** read the `Status` box + `Batch results` table. It names the failed file and reason. Details are in `logs/`.
+## The application does not start
 
-## Setup
+Extract the complete release again and launch **`Visual Enhancer.exe`** from the extracted folder. Keep **`app/`** beside it. Use a writable location and check [System Requirements](System-Requirements).
 
-**App won't start / closes?**
-Run `start.bat` from unzipped folder, keep `bin/` together. Check `logs/startup_error.log`.
+For a missing DLL or platform-plugin error, restore the complete matching package. The executable alone is insufficient.
 
-**GPU rejected / "not supported"?**
-Needs NVIDIA RTX, Ampere or newer. RTX 20 and non-RTX are blocked. RTX 30 works but slow. Full table: [System Requirements](System-Requirements). Update driver, use real GPU (not remote desktop virtual GPU).
+## Nothing changes in the output
 
-**Frame Interpolation fails instantly?**
-Needs RTX 40 / 50 + recent driver + Windows HAGS on (Settings → System → Display → Graphics → Hardware-accelerated GPU scheduling → On → reboot).
+Cards are off by default. Enable the effect switch, not just its expanded controls. Check the Image/Video mode and selected queue item.
 
-## Rendering
+Neutral adjustments may look unchanged. Compare with Preview before exporting.
 
-**Slow — is it stuck?**
-No. Neural Rendering is heavy, RTX 30 much slower. Try `DLAA` + `H.264` + `Encoding quality: Auto` + 3-sec preview to test speed first.
+## Wrong settings appear for a file
 
-**Failed one file in batch, rest continued — normal?**
-Yes. Batch records failure and continues in order. Fix that file, re-run it alone.
+Use **Image** for images and **Video** for videos. Adding only a video switches to Video mode, but the queues and enabled effects remain separate.
 
-**Stop button — what does it do?**
-Cancels current file, deletes only its unfinished output. Finished files stay, queued become `Skipped`.
+Select the intended item and allow its metadata to load.
 
-**Output won't play in browser player?**
-Normal for H.265 / AV1 / ProRes / MKV. Set Settings → `Preview Encoding: Auto` for auto H.264 preview. Your file in `outputs/` is still full quality.
+## An effect says my GPU is unsupported
 
-**No preview player for batch?**
-By design — players show only when exactly 1 video is selected. Batch uses files + table.
+Check [feature requirements](System-Requirements), update the NVIDIA driver, and choose the correct **AI Processing GPU**. An RTX GPU does not guarantee support for every model or generation feature.
 
-**HDR Mode greyed out?**
-Only H.265 / AV1 / ProRes support it. Switch codec first. H.264 is always SDR.
+For DLSS Frame Generation, enable Windows Hardware-accelerated GPU scheduling and restart.
 
-**Can't pick ProRes + MP4?**
-Blocked on purpose — use MKV or MOV.
+## Preview is slow or memory runs out
 
-**Where is my file? Filename looks different?**
-`outputs/` — `Auto` adds timestamp, `Custom` adds suffix, never overwrites. Sort by date to find newest.
+Try one effect, one Neural Rendering pass, a smaller scale, and lower target FPS. Preview a short scene first.
 
-## Quality
+Do not enable several sizing cards unless you intend their scales to multiply. Closing other GPU-heavy applications can free memory.
 
-**Looks worse / flickers?**
-Lower strengths toward 1.0, turn `Automatic Mask Off`, `NR Preset Default`, `DLSS Model Preset Default`. Test with `Preview 1 frame / 3 sec`.
+## Output is larger than expected
 
-**Want smaller / larger files?**
-Video: `Encoding quality Auto → Good → Best`. Image: `JPEG + quality ~90` for small, `PNG` for max.
+Each sizing stage uses the previous result. Two 2x stages produce 4x dimensions.
 
-Still stuck? Open a GitHub Issue with: app version, GPU + driver, steps, Status text, and the matching file from `logs/`.
+Higher FPS, quality, ProRes, and lossless codecs can increase file size. Check cards and [Export Settings](Export-Settings).
+
+## My stage order is rejected
+
+Read the reported card name. Common causes:
+
+- An SDR-only effect after HDR conversion.
+- RTX Video HDR receiving HDR input.
+- Both frame-generation engines enabled.
+- Target FPS no higher than the rate entering its card.
+- Odd final dimensions with a codec that needs even dimensions.
+- Lightweight Upscale producing fractional pixel dimensions.
+
+Move, disable, or resize the identified card and preview again.
+
+## HDR looks washed out or dark
+
+Check that the pipeline is HDR, the codec supports it, and **Preserve / Export 10-bit HDR** is enabled. For SDR conversion, enable **RTX Video HDR**; the checkbox alone does not convert.
+
+Evaluate the saved file with an HDR-capable player/display setup. An SDR playback path can display HDR incorrectly.
+
+## Frame generation has artifacts
+
+Inspect moving edges, occlusions, fine patterns, and cuts. Try a lower target or another available quality/model. Keep Video Frame Generation scene-cut detection enabled.
+
+Frame generation cannot remove existing source motion blur.
+
+## Where are my exported files?
+
+Default: **`data/outputs/`**, not the old top-level outputs folder. Check the Export destination: Output, Same as Input, or Select Folder.
+
+Use the outputs-folder control or reveal a completed item in Explorer.
+
+## My preset has missing references
+
+Keep referenced LUTs and images accessible, or select new paths. Load the NR Control Mask separately; it is not embedded in the preset.
+
+## Audio, subtitles, or metadata are missing
+
+Retention depends on path, container, and source format. Subtitles are not preserved by every workflow. Inspect a short export; MKV supports more subtitle types than MP4/MOV.
+
+See [Video Enhancement](Video-Enhancement#timing-and-other-streams) and [Export Settings](Export-Settings#other-media-streams).
+
+## Where is Live playback?
+
+The Live workspace and online enhanced playback are not part of this release. Use Image/Video pipelines for file processing.
+
+## Report a problem
+
+Include effect order, enabled cards, input dimensions/FPS, export settings, GPU, NVIDIA driver, exact error, and the relevant **`data/logs/`** log. A short reproducible sample helps.
+
+Use [GitHub Issues](https://github.com/Merserk/dlss5-visual-enhancer/issues). Review logs before sharing because they can include local file paths.

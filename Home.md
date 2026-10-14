@@ -1,43 +1,40 @@
-# DLSS 5 Visual Enhancer — Wiki
+# Visual Enhancer Wiki
 
-> **30-second version:** This app cleans up and upscales your images and videos, and can make videos smoother with more frames. Unzip → run `start.bat` → pick a tab → Render.
+A practical guide to **Visual Enhancer v16.0**: enhance images, resize media, restore video, adjust colors, convert SDR video to HDR, and increase video frame rate.
 
-Independent community project. Not affiliated with NVIDIA, ReShade, RenoDX, or FFmpeg.
+## Start here
 
-> Documentation targets the current v5.x releases. Some options may differ slightly between versions.
+1. [Install and run your first export](Getting-Started).
+2. Choose **Image** or **Video** inside **Neural Rendering**.
+3. Add a file, enable the effects you want, and use **Preview**.
+4. Choose **Export Settings**, then render to your selected folder.
 
-## Which tab do I need?
+All processing cards are **off by default**. Adding a file alone does not enable enhancement.
 
-| I want to... | Go to |
-|---|---|
-| Make a photo / picture sharper or bigger | [Image Enhancement](Image-Enhancement) |
-| Make a video sharper or bigger | [Video Enhancement](Video-Enhancement) |
-| Make a video smoother (more FPS) | [Frame Interpolation](Frame-Interpolation) |
-| Change GPU, previews, save my setup | [Settings Explained](Settings-Explained) |
-| Something went wrong | [FAQ & Troubleshooting](FAQ-Troubleshooting) |
+## What would you like to do?
 
-New here? Start with [Getting Started](Getting-Started).
+| Goal | Guide |
+| --- | --- |
+| Enhance or enlarge a photo | [Image Enhancement](Image-Enhancement) |
+| Restore, upscale, or grade a video | [Video Enhancement](Video-Enhancement) |
+| Understand an effect and its controls | [Processing Effects](Processing-Effects) |
+| Make video motion smoother | [Frame Interpolation](Frame-Interpolation) |
+| Choose formats, codecs, HDR, and destinations | [Export Settings](Export-Settings) |
+| Choose devices, automatic previews, or presets | [Settings Explained](Settings-Explained) |
+| Check GPU requirements | [System Requirements](System-Requirements) |
+| Process files from a terminal | [Command Line](Command-Line) |
+| Fix a problem | [FAQ & Troubleshooting](FAQ-Troubleshooting) |
 
-## How it works in 3 steps
+## Available effects
 
-1. **Add files** — drag in one file or a whole batch. You can reorder batch files.
-2. **Pick basics** — output size, format / codec, and file naming. Defaults are safe.
-3. **Render** — press the big button, then get files from `outputs/` or the download list.
+**Image and Video:** DLSS Neural Rendering, Scaling, DLSS Super Resolution, RTX Super Resolution, Coloring, Sharpening, and Grain.
 
-Only one render runs at a time. You can `Stop` anytime — finished files are kept.
+**Video only:** RTX Video HDR, DLSS Frame Generation, Video Super Resolution, Upscale (Lightweight), and Video Frame Generation.
 
-## What you get
+Each effect has its own card. Enable, expand, and reorder the cards individually. Processing follows their displayed order from top to bottom.
 
-* `outputs/` — your finished files. Never overwritten, never deleted by the app.
-* `logs/` — reports for each render + batch list. Useful if something fails.
-* `jobs/` — temporary work data. Safe to ignore.
-* `config/` — your saved settings. Kept between runs.
+## Where your files go
 
-## Requirements in short
+The default export folder is **`data/outputs/`** inside the extracted application folder. Settings, logs, and temporary files also stay under **`data/`**. You can choose another export destination.
 
-* Windows 11, NVIDIA RTX GPU.
-* RTX 40 / 50 = full feature support (recommended).
-* RTX 30 = works but slower, experimental.
-* Smooth-video (Frame Interpolation) needs RTX 40 / 50 + recent driver + HAGS on in Windows.
-
-Details: [System Requirements](System-Requirements) • [Getting Started](Getting-Started)
+Download the complete application from [GitHub Releases](https://github.com/Merserk/dlss5-visual-enhancer/releases). Visual Enhancer is an independent project and is not affiliated with or endorsed by NVIDIA.

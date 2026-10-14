@@ -1,47 +1,67 @@
 # Settings Explained
 
-> **Rule:** defaults are safe. Change one thing at a time, test with a preview.
+Open **Settings** for application preferences. Individual effects stay in Image/Video cards; file format and quality stay in Export Settings.
 
-If your version shows extra choices, same ideas apply — pick closest match.
+## Interface language
 
-## Neural Rendering (Image + Video share these)
+Choose a supported language. The layout follows it, including right-to-left layout where applicable.
 
-| Control | What it does | Tip |
-|---|---|---|
-| NR Preset / Style | Overall look hint | Leave `Default` unless comparing |
-| NR Intensity, Local Tone, Local Structure | How strong the cleanup is | Lower = natural, higher = punchier |
-| Skin Structure | Detail on skin (`-1` = native) | Touch only for portraits |
-| Upscaling factor | Output size: `DLAA` = same size, `Quality → Ultra` = bigger | Bigger = slower. `DLAA` for cleanup only |
-| Automatic Mask | Lets app guess where to apply effect | Experimental, can flicker — keep `Off` |
-| DLSS Model Preset | Which NVIDIA model version | `Default` = auto. `J/K/L/M` = force, for testing |
+## AI Processing GPU
 
-`Reset settings` on each tab returns that tab to defaults.
+Select the NVIDIA GPU used by supported AI/NGX effects. Start with **Automatic** unless you need a specific adapter.
 
-## Video output (Video + Frame Interpolation)
+On a multi-GPU system, choose an RTX GPU that supports your effects and has sufficient available memory.
 
-| Control | What it does | Tip |
-|---|---|---|
-| Encoding quality | File size / quality: `Auto → Good → Best → Max` | `Auto` is fine. Higher = much larger |
-| Codec | Plain = CPU encode, `(NVENC)` = GPU encode. RTX still required for enhancement | `H.264` plays everywhere. `H.265 / AV1` smaller but heavier |
-| Container | File type: MP4 / MKV / MOV | MP4 = max compatibility, MKV = keeps subs + audio |
-| HDR Mode | Keep HDR (10-bit). Only H.265 / AV1 / ProRes | Off unless source is HDR and you need HDR out |
-| Rename | `Auto` = timestamp, `Copy` = same name, `Custom` = your suffix | Never overwrites |
+## Decoding / Encoding Device
 
-ProRes needs MKV or MOV, never MP4.
+A separate selection for the video media path:
 
-## App settings (Settings tab)
+- **Automatic:** choose an available path.
+- **CPU:** software decoding/encoding where applicable.
+- **Detected GPU:** use a supported hardware path for that device.
 
-| Control | What it does | Tip |
-|---|---|---|
-| AI Processing GPU | Runs Neural Rendering + Frame Gen | `Automatic` is fine. Set manually only with 2 GPUs |
-| Video Processing GPU | Runs `(NVENC)` encodes only | Ignored for plain CPU codecs |
-| Preview Encoding | How in-app player previews are made: `Auto / Always H.264 / Disabled` | `Auto` best. `Disabled` = play original file (may not play in browser) |
-| Export / Import preset | Save all settings to JSON, reload later | Good for sharing setups or backup |
+This does not turn NVIDIA AI effects into CPU, AMD, or Intel effects. GPU video filters still require a Vulkan-capable device.
 
-Saved GPUs are remembered by ID. If that GPU disappears, it falls back to `Automatic`.
+Explicit NVIDIA NVENC output requires compatible NVIDIA hardware regardless of a software preference.
 
-<details>
-<summary><b>Advanced: preset file</b></summary>
+## Realtime Preview
 
-Export creates a small JSON (`...-settings-preset`). Import checks format + version and ignores unknown fields, so old presets usually still load on newer app versions. `config/config.ini` is the live store — presets are just snapshots.
-</details>
+Supported changes can refresh the selected preview automatically. Turn it off to change several controls and then click **Preview** once.
+
+Manual Preview is useful for clips and effects needing temporal evaluation. Seeking selects the video preview position.
+
+## Settings presets
+
+### Save a setup
+
+1. Enter a name under **Settings Presets**.
+2. Click **Export Preset...**.
+3. Save the JSON file somewhere you can find it.
+
+### Restore a setup
+
+1. Click **Import...**.
+2. Select the saved JSON.
+3. Check enabled cards, order, and export settings before rendering.
+
+Presets include processing parameters, card arrangements, enabled effects, and supported export/device settings. LUT/reference files are referenced by path; keep them accessible.
+
+**NR Control Mask selection is not included**; load it again separately. Older supported presets are migrated. New video cards are not automatically enabled just because the application added them.
+
+Presets also work with [the command line](Command-Line).
+
+## Reset and portable files
+
+Use reset controls to restore the indicated settings. Export a preset first if you want to recover your setup.
+
+Portable data locations:
+
+- `data/config/`: processing settings.
+- `data/outputs/`: default completed exports.
+- `data/logs/`: logs.
+- `data/jobs/`: job records.
+- `data/temp/`: temporary files, previews, and portable application state.
+
+Moving the application folder together keeps its data with it. External source media, LUTs, and references still need accessible paths.
+
+There are no manual rolling-cache format or size controls in this release.

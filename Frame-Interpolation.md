@@ -1,27 +1,60 @@
 # Frame Interpolation
 
-> **Use this to:** make video smoother by adding frames (e.g. 30 → 60 FPS). Needs RTX 40 / 50. This does **not** enhance detail — combine with Video tab if you need both.
+Frame generation makes motion smoother by creating intermediate frames. In **Neural Rendering → Video**, choose **DLSS Frame Generation** or **Video Frame Generation**.
 
-## Steps
+These are cards inside the Video pipeline, not separate workspaces.
 
-1. Open `Frame Interpolation` tab.
-2. Drop in video(s). SDR works always; HDR needs HDR Mode on (see below).
-3. Choose **Output FPS** — e.g. `60`. If you pick at or below source FPS, no new frames are made, just resampled.
-4. Leave **DLSS engine** on `Auto`, Codec `H.264`, Container `MP4` for first try.
-5. `Preview 3 sec` (single video only) → then `Interpolate video(s)`.
-6. Get result from right-side player + files list.
+## Quick setup
 
-Needs HAGS enabled in Windows + recent NVIDIA driver, or it will fail fast with a clear error.
+1. Add a video and select Video mode.
+2. Enable **one** frame-generation card.
+3. Choose a target FPS or multiplier.
+4. Preview a short scene with visible motion.
+5. Check fast movement, scene changes, and moving edges.
+6. Select export settings and render the full video.
 
-<details>
-<summary><b>Advanced</b></summary>
+Requested FPS must exceed the frame rate **entering the card**. If an earlier effect changed cadence, use that new rate as the input.
 
-* **Engine:** `Auto` = use exact native multiplier when possible, else 2x cascade. `Native` forces exact grid (fails if unsupported combo). `Cascade` forces staged 2x interpolation passes, useful when the target requires multiple interpolation stages, such as 30 → 120 FPS.
-* **FPS choices** use exact broadcast rates (23.976 / 29.97 / 59.94 are 1001-based) — normal for video tools.
-* **HDR:** same rule as Video tab — only H.265 / AV1 / ProRes keep HDR, H.264 is SDR-only. Leave off unless source is HDR.
-* Codec / Quality / Container / Rename behave exactly like [Video Enhancement](Video-Enhancement).
-* Heavy motion, cuts, duplicates are detected automatically to avoid ghosting — report in `logs/` shows `generated vs copied frames` and `cuts`.
-* For best quality on difficult footage: enhance first in Video tab, then interpolate the result.
-</details>
+## DLSS Frame Generation
 
-Related: [Video Enhancement](Video-Enhancement) • [FAQ & Troubleshooting](FAQ-Troubleshooting)
+| Control | Meaning |
+| --- | --- |
+| Output FPS | Target frame rate |
+| DLSS engine | Auto, Native DLSSG, or Cascade |
+| Optical Flow Quality | High, Medium, or Low |
+| Preview length | Short preview duration |
+
+**Auto** chooses a plan for the source and target. **Native DLSSG** uses the native generation path. **Cascade** can use multiple interpolation stages to reach the rate.
+
+Higher targets add processing and can expose artifacts. Compare before using a large batch.
+
+## Video Frame Generation
+
+| Control | Meaning |
+| --- | --- |
+| Model | Low, Medium, High |
+| Frame-rate mode | Multiplier or Target FPS |
+| Multiplier | 2x through 8x |
+| Target FPS | Desired output FPS |
+| Automatic scene-cut detection | Resets interpolation when scenes change |
+
+Examples:
+
+- 24 FPS entering the card with **2x** targets 48 FPS.
+- 30 FPS with **Target FPS = 60** targets 60 FPS.
+
+Multiplier mode follows the rate entering this card, not necessarily the original file rate.
+
+## Hardware and HDR
+
+Both choices need supported RTX hardware. DLSS Frame Generation also needs Windows Hardware-accelerated GPU scheduling; see [System Requirements](System-Requirements).
+
+Supported HDR workflows can use frame generation. Keep SDR-only effects before conversion, enable HDR export, and choose an HDR codec.
+
+## Practical limits
+
+- Use **one frame-generation engine** per workflow.
+- Higher FPS does not remove source motion blur.
+- Interpolation can create artifacts around occlusions, fast movement, fine patterns, or cuts.
+- Keep Video Frame Generation scene-cut detection enabled unless you have a reason to disable it.
+- Rendering creates a new output file; the original remains unchanged.
